@@ -449,7 +449,7 @@ export function createApp(options?: { dbPath?: string; receiptFetcher?: ReceiptF
       images:
         Array.isArray(body.images) && body.images.length > 0
           ? body.images
-          : ['/src/assets/images/hero_property_estate_1792413892900.jpg'],
+          : ['/images/hero_property_estate_1792413892900.jpg'],
       documents: Array.isArray(body.documents) ? body.documents : [],
       ipfs_cid: body.ipfs_cid || `bafybei${Math.random().toString(36).substring(2, 12)}`,
       landlord_id: body.landlord_id || 'usr_landlord_current',
@@ -1247,6 +1247,7 @@ export async function startServer() {
     });
   } else {
     const distPath = path.resolve(__dirname, 'dist');
+    app.use('/src/assets/images', express.static(path.resolve(distPath, 'images')));
     app.use(express.static(distPath));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.resolve(distPath, 'index.html'));

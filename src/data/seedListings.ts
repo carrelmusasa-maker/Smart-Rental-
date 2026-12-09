@@ -65,7 +65,7 @@ export const SEED_LISTINGS: PropertyListing[] = [
     longitude: 31.0845,
     location_precision: 'exact',
     location_updated_at: '2026-03-15T09:30:00Z',
-    images: ['/src/assets/images/hero_property_estate_1792413892900.jpg'],
+    images: ['/images/hero_property_estate_1792413892900.jpg'],
     documents: [
       {
         id: 'doc-001-deed',
@@ -133,7 +133,7 @@ export const SEED_LISTINGS: PropertyListing[] = [
     longitude: 31.0416,
     location_precision: 'exact',
     location_updated_at: '2026-03-18T11:00:00Z',
-    images: ['/src/assets/images/listing_avondale_townhouse_1792413892764.jpg'],
+    images: ['/images/listing_avondale_townhouse_1792413892764.jpg'],
     documents: [
       {
         id: 'doc-002-deed',
@@ -193,7 +193,7 @@ export const SEED_LISTINGS: PropertyListing[] = [
     longitude: 31.0924,
     location_precision: 'approximate',
     location_updated_at: '2026-03-20T08:15:00Z',
-    images: ['/src/assets/images/listing_highlands_villa_1792413893796.jpg'],
+    images: ['/images/listing_highlands_villa_1792413893796.jpg'],
     documents: [
       {
         id: 'doc-003-deed',
@@ -253,7 +253,7 @@ export const SEED_LISTINGS: PropertyListing[] = [
     longitude: 28.5982,
     location_precision: 'exact',
     location_updated_at: '2026-03-22T14:00:00Z',
-    images: ['/src/assets/images/listing_bulawayo_cottage_1792413893399.jpg'],
+    images: ['/images/listing_bulawayo_cottage_1792413893399.jpg'],
     documents: [
       {
         id: 'doc-004-rates',
@@ -290,7 +290,7 @@ export const SEED_ESCROWS: EscrowAgreement[] = [
     listing_id: 'IT-HRE-2026-001',
     listing_title: 'Borrowdale Contemporary 4-Bed Residence',
     property_address: '42 Kingsmead Road, Borrowdale, Harare',
-    property_thumbnail: '/src/assets/images/hero_property_estate_1792413892900.jpg',
+    property_thumbnail: '/images/hero_property_estate_1792413892900.jpg',
     landlord_name: 'Farai Chidzero',
     landlord_wallet: FARAI_LANDLORD_WALLET,
     tenant_name: 'Ngonidzashe Carrel',
@@ -403,7 +403,7 @@ export const SEED_ESCROWS: EscrowAgreement[] = [
     listing_id: 'IT-HRE-2026-002',
     listing_title: 'Avondale Modern 3-Bedroom Duplex Townhouse',
     property_address: '14 Oxford Road, Avondale, Harare',
-    property_thumbnail: '/src/assets/images/listing_avondale_townhouse_1792413892764.jpg',
+    property_thumbnail: '/images/listing_avondale_townhouse_1792413892764.jpg',
     landlord_name: 'Farai Chidzero',
     landlord_wallet: FARAI_LANDLORD_WALLET,
     tenant_name: 'Ngonidzashe Carrel',
@@ -485,7 +485,7 @@ export const SEED_ESCROWS: EscrowAgreement[] = [
     listing_id: 'IT-HRE-2026-003',
     listing_title: 'Highlands Solar-Powered 4-Bed Executive Villa',
     property_address: '68 Enterprise Road, Highlands, Harare',
-    property_thumbnail: '/src/assets/images/listing_highlands_villa_1792413893796.jpg',
+    property_thumbnail: '/images/listing_highlands_villa_1792413893796.jpg',
     landlord_name: 'Farai Chidzero',
     landlord_wallet: FARAI_LANDLORD_WALLET,
     tenant_name: 'Ngonidzashe Carrel',

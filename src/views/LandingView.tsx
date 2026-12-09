@@ -128,7 +128,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden border border-[#E4E9E4] shadow-2xl bg-white group">
                 <img
-                  src="/src/assets/images/hero_property_estate_1792413892900.jpg"
+                  src="/images/hero_property_estate_1792413892900.jpg"
                   alt="Borrowdale Harare Contemporary Luxury Residence"
                   className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-700 ease-out"
                 />

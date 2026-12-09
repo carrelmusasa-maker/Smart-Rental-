@@ -58,7 +58,7 @@ export const CreateListingWizardModal: React.FC<CreateListingWizardModalProps> =
 
   // Media & IPFS
   const [imageUrl, setImageUrl] = useState(
-    initialListing?.images[0] || '/src/assets/images/hero_property_estate_1792413892900.jpg'
+    initialListing?.images[0] || '/images/hero_property_estate_1792413892900.jpg'
   );
   const [ipfsCid, setIpfsCid] = useState(
     initialListing?.ipfs_cid || `bafybei${Math.random().toString(36).substring(2, 12)}`
@@ -196,19 +196,19 @@ export const CreateListingWizardModal: React.FC<CreateListingWizardModalProps> =
 
   const imageChoices = [
     {
-      src: '/src/assets/images/hero_property_estate_1792413892900.jpg',
+      src: '/images/hero_property_estate_1792413892900.jpg',
       label: 'Borrowdale Contemporary Estate'
     },
     {
-      src: '/src/assets/images/listing_avondale_townhouse_1792413892764.jpg',
+      src: '/images/listing_avondale_townhouse_1792413892764.jpg',
       label: 'Avondale Modern Townhouse'
     },
     {
-      src: '/src/assets/images/listing_highlands_villa_1792413893796.jpg',
+      src: '/images/listing_highlands_villa_1792413893796.jpg',
       label: 'Highlands Solar Villa'
     },
     {
-      src: '/src/assets/images/listing_bulawayo_cottage_1792413893399.jpg',
+      src: '/images/listing_bulawayo_cottage_1792413893399.jpg',
       label: 'Bulawayo Heritage Cottage'
     }
   ];
