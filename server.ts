@@ -3,7 +3,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createServer as createViteServer, ViteDevServer } from 'vite';
+import type { ViteDevServer } from 'vite';
 import dotenv from 'dotenv';
 import { ethers } from 'ethers';
 
@@ -1216,6 +1216,7 @@ export async function startServer() {
   let vite: ViteDevServer | null = null;
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     vite = await createViteServer({
       server: {
         middlewareMode: true,

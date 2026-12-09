@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smart-rental
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: SEPOLIA_RPC_URL
+        value: https://ethereum-sepolia-rpc.publicnode.com
+      - key: SEPOLIA_CHAIN_ID
+        value: "11155111"
+      - key: PROPERTY_REGISTRY_ADDRESS
+        value: "0x4990d0915E589a19c6e3bE175b9f715F7Ac19d1E"
