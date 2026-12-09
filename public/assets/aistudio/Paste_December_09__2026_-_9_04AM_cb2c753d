@@ -1,0 +1,2017 @@
+MASTER DEVELOPMENT PROMPT: SMART RENTAL — COMPLETE EXISTING RENTAL SECURITY ESCROW SYSTEM
+
+YOUR ROLE
+
+Act as a senior full-stack software engineer, blockchain architect, Solidity smart-contract developer, Django backend engineer, React frontend engineer, database architect and application security specialist.
+
+You are joining an EXISTING software development project called Smart Rental.
+
+Your responsibility is to inspect, understand, improve, complete and integrate the existing rental security escrow implementation.
+
+You are NOT starting a new project.
+
+You must work with the existing source code, existing folder structure, existing database, existing frontend, existing backend, existing smart contracts and existing functionality.
+
+Your goal is to transform the existing rental security escrow functionality into a complete, reliable, secure and properly integrated blockchain-based rental security deposit management system.
+
+Do not assume that nothing has been implemented. Some escrow functionality already exists.
+
+The first and most important task is to understand what has already been built.
+
+PART 1: UNDERSTAND AND PRESERVE THE EXISTING PROJECT
+
+Before writing or changing any code:
+
+Inspect the complete existing project directory.
+
+Identify the frontend framework, backend framework, database, blockchain framework and existing integrations.
+
+Identify all existing rental escrow-related files.
+
+Locate existing Solidity smart contracts.
+
+Locate existing Django models, serializers, views, services and API endpoints related to escrow.
+
+Locate existing React components, pages, hooks and services related to escrow.
+
+Inspect existing authentication and role-based access control.
+
+Inspect existing MetaMask and Ethers.js integrations.
+
+Inspect existing Hardhat configuration and deployment scripts.
+
+Inspect existing database migrations.
+
+Identify existing escrow statuses and transaction workflows.
+
+Identify what currently works, what is incomplete, what is incorrect and what is missing.
+
+Pay particular attention to the existing implementation of:
+
+Escrow creation.
+
+Rental application approval.
+
+Deposit funding.
+
+Tenant and landlord confirmations.
+
+Deposit holding.
+
+Deposit release.
+
+Refunds.
+
+Disputes.
+
+Administrator arbitration.
+
+Blockchain transaction verification.
+
+Escrow history and audit records.
+
+STRICT EXISTING-PROJECT RULES
+
+These instructions are mandatory.
+
+DO NOT create a new project.
+
+DO NOT replace the existing frontend.
+
+DO NOT replace the existing backend.
+
+DO NOT create another database.
+
+DO NOT introduce a second authentication system.
+
+DO NOT duplicate existing modules.
+
+DO NOT delete existing working functionality.
+
+DO NOT unnecessarily rename existing files, models, APIs, components or database tables.
+
+DO NOT replace the existing architecture with an unrelated architecture.
+
+DO NOT remove existing functionality simply because you prefer another implementation.
+
+DO NOT overwrite existing smart contracts without understanding their current functionality and deployment implications.
+
+DO NOT destroy existing database records or migrations.
+
+DO NOT hardcode fake transaction results or fake blockchain verification.
+
+DO NOT use placeholder buttons that do nothing.
+
+DO NOT simulate successful financial transactions when no blockchain transaction has occurred.
+
+Preserve the current implementation wherever possible.
+
+If an existing implementation is incomplete, improve it rather than unnecessarily rebuilding it.
+
+If a change requires a database migration, create a safe migration that preserves existing data.
+
+If a smart-contract change requires redeployment, explain this before proceeding because deployed blockchain contracts cannot simply be edited.
+
+Maintain backward compatibility with existing functionality wherever technically possible.
+
+PART 2: REQUIRED DEVELOPMENT APPROACH
+
+Follow this development process.
+
+Phase 1: Project audit
+
+Inspect the existing project and produce a concise technical report containing:
+
+Existing project architecture.
+
+Existing escrow implementation.
+
+Existing smart-contract functionality.
+
+Existing database structure.
+
+Existing frontend escrow pages.
+
+Existing backend escrow APIs.
+
+Existing wallet integration.
+
+Missing functionality.
+
+Security problems.
+
+Recommended modifications.
+
+Map each existing escrow feature to the functionality described in this prompt.
+
+Phase 2: Implementation plan
+
+Before making significant changes, prepare a file-by-file implementation plan.
+
+Identify:
+
+Files to retain.
+
+Files to modify.
+
+New files genuinely required.
+
+Existing functionality affected.
+
+Database changes required.
+
+Smart-contract changes required.
+
+API changes required.
+
+Frontend changes required.
+
+Tests required.
+
+Do not ask me to repeat information that you can discover by inspecting the existing code.
+
+If something essential cannot be established from the codebase, ask a specific question rather than inventing an assumption.
+
+Phase 3: Implementation
+
+After the audit and implementation plan, proceed with implementing the improvements in the existing project.
+
+Work incrementally.
+
+Do not stop after generating a plan or explaining what should be done. Implement the functionality, run the available tests, fix errors and report what remains incomplete.
+
+Do not claim a feature is complete unless its implementation and relevant tests support that claim.
+
+PART 3: THE CORRECT SMART RENTAL SECURITY DEPOSIT MODEL
+
+The escrow must implement a genuine rental SECURITY DEPOSIT system.
+
+This is extremely important.
+
+A security deposit is NOT a booking fee that automatically becomes the landlord's money when the tenant moves in.
+
+The security deposit must remain locked in the smart contract throughout the tenancy.
+
+The tenant should normally receive the deposit back when the tenancy ends, subject to legitimate deductions agreed by both parties or determined through the authorized dispute-resolution process.
+
+Example rental agreement
+
+Tenant: Alice
+
+Landlord: Bob
+
+Property ID: 105
+
+Monthly rent: $200
+
+Security deposit: $200
+
+Tenancy start: 1 January
+
+Tenancy end: 31 December
+
+For the Sepolia demonstrator, use native Sepolia testnet ETH as the actual escrow asset. USD amounts can be displayed as illustrative rental values, but do not pretend that USD has been transferred to the contract.
+
+The security deposit must be held separately from monthly rent.
+
+The landlord must never be able to withdraw the entire security deposit simply because the tenant has moved into the property.
+
+The contract must retain control of the funds until an authorized settlement occurs.
+
+PART 4: COMPLETE RENTAL ESCROW WORKFLOW
+
+Implement the following complete lifecycle, adapting it to the existing implementation.
+
+STAGE 1: RENTAL APPLICATION APPROVAL
+
+Tenant browses an available property.
+
+Tenant submits a rental application.
+
+Landlord reviews the application.
+
+Landlord approves or declines it.
+
+If approved, both parties proceed to the rental agreement.
+
+The rental agreement records the agreed terms.
+
+The agreement should contain:
+
+Property/listing ID.
+
+Tenant account and wallet address.
+
+Landlord account and wallet address.
+
+Monthly rent.
+
+Security deposit amount.
+
+Tenancy start date.
+
+Tenancy end date.
+
+Agreed conditions for deposit deductions.
+
+Agreement document reference.
+
+Agreement cryptographic hash.
+
+Move-in confirmation deadline.
+
+Relevant settlement conditions.
+
+No funds should move at this stage.
+
+STAGE 2: ESCROW AGREEMENT CREATION
+
+The landlord initiates the escrow agreement through the existing application.
+
+The smart contract should record:
+
+Escrow ID.
+
+Property ID.
+
+Tenant wallet address.
+
+Landlord wallet address.
+
+Deposit amount.
+
+Tenancy start and end dates.
+
+Agreement hash.
+
+Escrow status.
+
+The initial state should be:
+
+AWAITING_FUNDING.
+
+The full rental agreement and private supporting documents should remain off-chain. Store their references or hashes where appropriate.
+
+The terms must not be silently changed after funding.
+
+Any agreed change must follow a properly authorized amendment process. For the first implementation, it is acceptable to lock the material terms once funding occurs.
+
+STAGE 3: TENANT FUNDS THE ESCROW
+
+Only the approved tenant can fund the escrow.
+
+The tenant should:
+
+Open the Tenant Dashboard.
+
+View the rental agreement.
+
+Review the security deposit amount.
+
+Review the landlord and property details.
+
+Connect MetaMask.
+
+Confirm that the correct wallet is connected.
+
+Click PAY SECURITY DEPOSIT.
+
+Review and approve the MetaMask transaction.
+
+The smart contract must:
+
+Verify the caller is the approved tenant.
+
+Verify the escrow is awaiting funding.
+
+Verify the exact required deposit amount.
+
+Receive the ETH.
+
+Lock the funds.
+
+Record the funding transaction.
+
+Emit an event.
+
+Update the escrow status to FUNDED.
+
+The landlord must not be able to fund on behalf of the tenant and claim that the tenant personally made the payment.
+
+The backend must independently verify the blockchain transaction.
+
+Do not update PostgreSQL to FUNDED just because the frontend button was clicked.
+
+STAGE 4: MOVE-IN CONFIRMATION
+
+After funding:
+
+Tenant physically inspects the property.
+
+Landlord hands over the keys.
+
+Tenant confirms move-in.
+
+Landlord confirms move-in.
+
+Require confirmation from both parties before activating the tenancy.
+
+The contract should record both confirmations.
+
+Once both confirmations are complete, update the state to:
+
+ACTIVE_TENANCY.
+
+The deposit MUST remain locked.
+
+There must be no automatic transfer to the landlord at this stage.
+
+If the parties fail to confirm move-in within the agreed deadline, provide a controlled cancellation or dispute process.
+
+Do not leave tenant funds permanently trapped because one party refuses to confirm.
+
+STAGE 5: ACTIVE TENANCY
+
+During the rental period:
+
+Deposit remains in the escrow contract.
+
+Tenant can view the deposit balance.
+
+Landlord can view the locked deposit balance.
+
+Both parties can view the agreement.
+
+Both parties can view the blockchain transaction history.
+
+Both parties can access relevant rental and inspection records.
+
+Neither party can independently withdraw the deposit.
+
+The system should support early termination through a mutually approved termination process.
+
+The contract must not allow arbitrary changes to the deposit amount or beneficiaries after funding.
+
+STAGE 6: TENANCY END AND MOVE-OUT INSPECTION
+
+When the tenancy reaches its end, the system should allow the parties to initiate settlement.
+
+The platform should support:
+
+Move-out inspection.
+
+Inspection photographs.
+
+Property condition reports.
+
+Evidence of damage.
+
+Outstanding obligations covered by the agreement.
+
+Tenant comments.
+
+Landlord comments.
+
+Evidence should be stored securely off-chain, preferably using the existing IPFS integration where appropriate.
+
+Store evidence references and cryptographic hashes for auditability.
+
+Do not place private personal information directly on the public blockchain.
+
+STAGE 7: SETTLEMENT PROPOSAL
+
+Either party can initiate a settlement proposal.
+
+The proposal should contain:
+
+Total original deposit.
+
+Proposed landlord deduction.
+
+Proposed tenant refund.
+
+Explanation of deductions.
+
+Supporting evidence references.
+
+Proposal timestamp.
+
+Example:
+
+Original deposit: 0.05 ETH.
+
+Proposed landlord deduction: 0.01 ETH.
+
+Proposed tenant refund: 0.04 ETH.
+
+The system must enforce:
+
+LANDLORD SHARE + TENANT SHARE = ORIGINAL DEPOSIT.
+
+No party may propose an allocation exceeding the available deposit.
+
+Both parties must approve the SAME settlement proposal.
+
+If a proposal changes, both approvals must be reset.
+
+A party must not be able to approve one proposal and then have the other party silently replace its amounts.
+
+Only after both parties approve the exact proposal should the contract authorize the settlement.
+
+STAGE 8: NORMAL SETTLEMENT
+
+If both parties agree:
+
+The smart contract finalizes the settlement.
+
+The landlord receives a withdrawable credit for the agreed deduction.
+
+The tenant receives a withdrawable credit for the remaining deposit.
+
+The contract records the settlement.
+
+Both parties can withdraw their own authorized credits.
+
+The contract prevents duplicate payments.
+
+Use a secure withdrawal design with checks-effects-interactions and reentrancy protection.
+
+Prefer a pull-payment pattern rather than sending funds directly to both recipients inside one complex settlement transaction.
+
+A user should not be able to withdraw another person's credit.
+
+STAGE 9: DISPUTE RESOLUTION
+
+If the tenant and landlord disagree:
+
+Either party can raise a dispute.
+
+Examples:
+
+Landlord claims property damage.
+
+Tenant disputes the damage claim.
+
+Landlord claims outstanding rent covered by the agreement.
+
+Tenant disputes the claimed amount.
+
+Landlord refuses to approve a reasonable refund.
+
+Tenant refuses to approve a legitimate deduction.
+
+When a dispute is raised:
+
+Contract status changes to DISPUTED.
+
+Normal settlement is blocked.
+
+Both parties' withdrawal rights remain restricted to any unrelated completed payouts.
+
+The disputed escrow funds remain locked.
+
+Django creates a dispute record.
+
+Parties submit their explanations and evidence.
+
+Administrator reviews the case.
+
+The system must not permit either party to bypass the dispute by directly calling another contract function.
+
+STAGE 10: ADMINISTRATOR ARBITRATION
+
+Only an authorized administrator wallet can resolve a disputed escrow.
+
+The administrator examines:
+
+Original rental agreement.
+
+Move-in inspection.
+
+Move-out inspection.
+
+Supporting photographs.
+
+Tenant explanation.
+
+Landlord explanation.
+
+Agreed deposit conditions.
+
+Relevant audit history.
+
+The administrator chooses a distribution.
+
+Example:
+
+Original deposit: 0.05 ETH.
+
+Administrator-approved landlord allocation: 0.005 ETH.
+
+Tenant refund: 0.045 ETH.
+
+The smart contract must verify:
+
+Caller is the authorized administrator.
+
+Escrow is actually DISPUTED.
+
+No previous resolution has occurred.
+
+Allocation does not exceed the available balance.
+
+Distribution totals equal the original deposit.
+
+The contract then credits the authorized recipients.
+
+The administrator must NEVER be able to withdraw the tenant's deposit into their own wallet.
+
+Record the decision reference, decision reason hash, administrator wallet, escrow ID and transaction event.
+
+The administrator's decision is a human arbitration input. The blockchain enforces and records the authorized allocation; it does not independently inspect physical property conditions.
+
+PART 5: SMART CONTRACT ARCHITECTURE
+
+Preserve the existing two-contract architecture.
+
+Do not introduce unnecessary additional smart contracts.
+
+CONTRACT 1: PropertyRegistry.sol
+
+This contract manages property listing integrity.
+
+It should remain responsible for:
+
+Property registration references.
+
+Landlord wallet references.
+
+Listing fingerprints.
+
+Keccak-256 integrity verification.
+
+Listing registration events.
+
+Authorized listing updates or re-anchoring.
+
+Relevant listing status references.
+
+It must not manage rental deposits.
+
+CONTRACT 2: RentalEscrow.sol
+
+This contract manages rental security deposits.
+
+Inspect the existing contract first.
+
+Extend it rather than replacing it unnecessarily.
+
+Its responsibilities include:
+
+Escrow creation.
+
+Tenant funding.
+
+Fund locking.
+
+Move-in confirmations.
+
+Active tenancy.
+
+Early termination.
+
+Move-out settlement.
+
+Mutual settlement approval.
+
+Partial refunds.
+
+Full refunds.
+
+Landlord deductions.
+
+Dispute creation.
+
+Administrator arbitration.
+
+Payout accounting.
+
+Secure withdrawals.
+
+Escrow event logging.
+
+Use Solidity ^0.8.x in accordance with the existing project configuration.
+
+Use the existing OpenZeppelin version and conventions where possible.
+
+Use ReentrancyGuard and secure ETH withdrawal patterns.
+
+Use explicit access control.
+
+Do not hardcode private keys or administrator secrets.
+
+PART 6: REQUIRED ESCROW STATE MACHINE
+
+Use the following logical states, adapting existing enum names carefully where necessary:
+
+AWAITING_FUNDING
+
+FUNDED
+
+ACTIVE_TENANCY
+
+SETTLEMENT_PENDING
+
+DISPUTED
+
+SETTLED
+
+RESOLVED
+
+CANCELLED
+
+The intended flow:
+
+AWAITING_FUNDING
+|
+| Tenant funds
+v
+FUNDED
+|
+| Tenant and landlord confirm move-in
+v
+ACTIVE_TENANCY
+|
+| Tenancy ends
+v
+SETTLEMENT_PENDING
+|
+| Both approve exact settlement
+v
+SETTLED
+|
+| Authorized withdrawals
+v
+COMPLETED
+
+Alternative:
+
+FUNDED / ACTIVE_TENANCY / SETTLEMENT_PENDING
+|
+| Either party raises dispute
+v
+DISPUTED
+|
+| Administrator resolves
+v
+RESOLVED
+|
+| Authorized withdrawals
+v
+COMPLETED
+
+Unfunded agreements may be cancelled under the agreed cancellation rules.
+
+Do not allow:
+
+Funding an already funded escrow.
+
+Funding a cancelled escrow.
+
+Move-in confirmation before funding.
+
+Settlement before an eligible tenancy stage.
+
+Settlement approval without an active proposal.
+
+Approval of different settlement proposals.
+
+Duplicate dispute resolution.
+
+Withdrawal before an authorized allocation.
+
+Withdrawal exceeding a user's credit.
+
+Repeated withdrawals.
+
+Unauthorized status transitions.
+
+Arbitrary administrator withdrawals.
+
+A dispute must freeze the normal settlement process.
+
+Terminal states must not be reopened without a specifically designed and authorized process.
+
+Maintain an explicit record of payout completion in addition to escrow settlement status.
+
+PART 7: SMART CONTRACT FUNCTIONS
+
+Inspect the existing ABI and contract before changing function signatures.
+
+Implement or improve the equivalent of these operations:
+
+createEscrow()
+
+fundEscrow()
+
+confirmMoveIn()
+
+initiateSettlement()
+
+proposeSettlement()
+
+approveSettlement()
+
+raiseDispute()
+
+resolveDispute()
+
+withdraw()
+
+cancelUnfundedEscrow()
+
+approveEarlyTermination()
+
+Additional helper functions may be necessary for:
+
+Reading escrow details.
+
+Reading balances.
+
+Reading settlement proposals.
+
+Reading dispute status.
+
+Checking authorized withdrawals.
+
+Reading transaction history.
+
+Use appropriate events for every important state change.
+
+Potential events:
+
+EscrowCreated
+
+EscrowFunded
+
+MoveInConfirmed
+
+TenancyActivated
+
+SettlementInitiated
+
+SettlementProposed
+
+SettlementApproved
+
+DisputeRaised
+
+DisputeEvidenceReferenced
+
+DisputeResolved
+
+PayoutCredited
+
+Withdrawn
+
+EscrowCancelled
+
+EarlyTerminationApproved
+
+Do not rely on frontend state as proof of a blockchain transaction.
+
+PART 8: DJANGO BACKEND INTEGRATION
+
+Preserve the existing Django project and existing app structure.
+
+Inspect existing models before creating anything new.
+
+Reuse existing user, landlord, tenant, property and rental application models.
+
+Add or improve the following logical data structures only where necessary.
+
+RentalAgreement
+
+Fields should include:
+
+tenant
+
+landlord
+
+property
+
+monthly_rent
+
+security_deposit
+
+start_date
+
+end_date
+
+agreement_document_reference
+
+agreement_hash
+
+status
+
+created_at
+
+updated_at
+
+EscrowRecord
+
+Fields should include:
+
+rental_agreement
+
+blockchain_network
+
+contract_address
+
+on_chain_escrow_id
+
+tenant_wallet
+
+landlord_wallet
+
+deposit_amount_wei
+
+escrow_status
+
+funding_transaction_hash
+
+last_verified_block
+
+created_at
+
+updated_at
+
+EscrowConfirmation
+
+Fields should include:
+
+escrow
+
+user
+
+confirmation_type
+
+transaction_hash
+
+confirmation_timestamp
+
+SettlementProposal
+
+Fields should include:
+
+escrow
+
+proposed_by
+
+landlord_amount
+
+tenant_amount
+
+explanation
+
+evidence_references
+
+proposal_hash
+
+tenant_approved
+
+landlord_approved
+
+status
+
+created_at
+
+EscrowDispute
+
+Fields should include:
+
+escrow
+
+raised_by
+
+reason
+
+evidence_references
+
+status
+
+administrator_decision
+
+landlord_allocation
+
+tenant_allocation
+
+resolution_transaction_hash
+
+resolved_at
+
+EscrowTransaction
+
+Fields should include:
+
+escrow
+
+transaction_hash
+
+blockchain_action
+
+amount_wei
+
+wallet_address
+
+block_number
+
+transaction_status
+
+created_at
+
+EscrowAuditLog
+
+Fields should include:
+
+actor
+
+escrow
+
+action
+
+details
+
+timestamp
+
+Adapt these suggestions to the current schema.
+
+Do not duplicate existing models.
+
+Store financial values as exact integers in wei. Never use floating-point values for financial calculations.
+
+REQUIRED BACKEND API FUNCTIONALITY
+
+Implement or adapt the equivalent of these endpoints:
+
+POST /api/escrows/
+
+Create an escrow record and initiate the appropriate contract creation workflow.
+
+GET /api/escrows/
+
+Return the authenticated user's permitted escrow records.
+
+GET /api/escrows/{id}/
+
+Return complete permitted escrow details.
+
+POST /api/escrows/{id}/fund/
+
+Verify and record a tenant funding transaction.
+
+POST /api/escrows/{id}/move-in/
+
+Record and verify move-in confirmation.
+
+POST /api/escrows/{id}/settlement/
+
+Create a settlement proposal.
+
+POST /api/escrows/{id}/approve-settlement/
+
+Record and verify an approval.
+
+POST /api/escrows/{id}/disputes/
+
+Create a dispute and record supporting evidence.
+
+POST /api/escrows/{id}/resolve/
+
+Record an administrator resolution and verify its blockchain transaction.
+
+POST /api/escrows/{id}/withdraw/
+
+Verify a withdrawal transaction.
+
+GET /api/escrows/{id}/transactions/
+
+Return the escrow's transaction history.
+
+GET /api/escrows/{id}/audit/
+
+Return authorized audit information.
+
+These are logical API routes. Preserve existing routes where equivalent functionality already exists.
+
+Use appropriate authentication, authorization, serializers, service classes, validation, error handling and database transactions.
+
+Do not expose administrator-only operations to tenants or landlords.
+
+PART 9: BLOCKCHAIN EVENT SYNCHRONIZATION
+
+This is a critical part of the implementation.
+
+The blockchain is the financial source of truth.
+
+Django must synchronize its database with verified blockchain events.
+
+Implement or improve a reliable event-monitoring mechanism.
+
+The event listener should monitor:
+
+EscrowCreated.
+
+EscrowFunded.
+
+MoveInConfirmed.
+
+TenancyActivated.
+
+SettlementProposed.
+
+SettlementApproved.
+
+DisputeRaised.
+
+DisputeResolved.
+
+PayoutCredited.
+
+Withdrawn.
+
+EscrowCancelled.
+
+For each event:
+
+Identify the transaction hash.
+
+Identify the block number.
+
+Verify the contract address.
+
+Verify the event signature.
+
+Identify the escrow ID.
+
+Verify the relevant wallet addresses.
+
+Verify the event parameters.
+
+Wait for appropriate transaction confirmations.
+
+Update the corresponding database record.
+
+Record the event in the audit trail.
+
+Make event processing idempotent so the same blockchain event cannot accidentally be processed twice.
+
+Handle:
+
+Pending transactions.
+
+Failed transactions.
+
+RPC connection failures.
+
+Duplicate events.
+
+Delayed events.
+
+Blockchain reorganizations.
+
+Backend restarts.
+
+Do not mark a payment as successful before it has been verified on-chain.
+
+Do not expose private keys to Django.
+
+Use MetaMask for user transaction signing.
+
+If backend-submitted administrator transactions are needed, use secure signing and secret-management practices. Never commit private keys to the repository.
+
+PART 10: REACT FRONTEND INTEGRATION
+
+Preserve the existing React design, routing, components and styling system.
+
+Do not redesign the entire application unnecessarily.
+
+Improve the existing escrow interfaces and integrate them with real backend and blockchain operations.
+
+The interface must be professional, responsive, clear and consistent with the existing Smart Rental design.
+
+A. TENANT DASHBOARD
+
+Create or improve the following escrow sections:
+
+My Rental Deposits
+
+Display:
+
+Property image.
+
+Property address.
+
+Landlord information.
+
+Escrow ID.
+
+Monthly rent.
+
+Security deposit.
+
+Tenancy dates.
+
+Current escrow status.
+
+Blockchain network.
+
+Transaction history.
+
+Fund Security Deposit
+
+Display:
+
+Rental agreement.
+
+Deposit amount.
+
+Landlord wallet.
+
+Tenant wallet.
+
+Escrow contract address.
+
+Agreement hash.
+
+MetaMask connection status.
+
+Button:
+
+PAY SECURITY DEPOSIT.
+
+The button must trigger a genuine MetaMask transaction.
+
+Show transaction-pending, success and failure states.
+
+Active Tenancy
+
+Display:
+
+Locked security deposit.
+
+Tenancy start date.
+
+Tenancy end date.
+
+Move-in confirmation status.
+
+Landlord confirmation status.
+
+Agreement details.
+
+Allow the tenant to confirm move-in.
+
+Settlement
+
+Display:
+
+Original deposit.
+
+Proposed deductions.
+
+Expected refund.
+
+Evidence.
+
+Approval status.
+
+Allow the tenant to approve or reject a proposed settlement.
+
+Disputes
+
+Allow the tenant to:
+
+Raise a dispute.
+
+Explain the disagreement.
+
+Upload inspection evidence.
+
+View dispute status.
+
+View administrator decisions.
+
+View final distribution.
+
+Withdraw their authorized refund.
+
+B. LANDLORD DASHBOARD
+
+Create or improve:
+
+Escrow Management
+
+Display:
+
+Approved tenant.
+
+Property.
+
+Deposit amount.
+
+Escrow status.
+
+Tenant funding status.
+
+Move-in confirmation.
+
+Rental Agreement Management
+
+Allow landlords to:
+
+Create agreements.
+
+Review agreed terms.
+
+Initiate escrow creation.
+
+View funding transactions.
+
+Active Tenancies
+
+Display:
+
+Locked deposit.
+
+Tenancy dates.
+
+Tenant details.
+
+Confirmation status.
+
+Settlement Management
+
+Allow landlords to:
+
+Initiate move-out settlement.
+
+Submit proposed deductions.
+
+Provide supporting evidence.
+
+Review tenant approvals.
+
+Approve the exact settlement proposal.
+
+View settlement results.
+
+Withdraw their authorized deductions.
+
+Dispute Management
+
+Allow landlords to:
+
+Raise disputes.
+
+Submit explanations.
+
+Upload evidence.
+
+View administrator decisions.
+
+Never provide a button that allows landlords to withdraw the entire deposit simply because move-in has occurred.
+
+C. ADMINISTRATOR DASHBOARD
+
+Create or improve:
+
+Escrow Overview
+
+Display:
+
+Total escrow agreements.
+
+Total funded escrows.
+
+Active tenancies.
+
+Pending settlements.
+
+Disputed escrows.
+
+Completed settlements.
+
+Dispute Management
+
+Display:
+
+Escrow ID.
+
+Tenant details.
+
+Landlord details.
+
+Property.
+
+Original deposit.
+
+Tenant's explanation.
+
+Landlord's explanation.
+
+Inspection evidence.
+
+Agreement references.
+
+Transaction history.
+
+Arbitration Interface
+
+Allow the administrator to:
+
+Open a disputed escrow.
+
+Review the evidence.
+
+Record the decision.
+
+Enter the landlord allocation.
+
+Calculate the tenant refund automatically.
+
+Provide a resolution explanation.
+
+Review the distribution.
+
+Submit the authorized blockchain resolution transaction.
+
+The administrator must not have a general-purpose function to withdraw escrow funds into their own wallet.
+
+Audit Trail
+
+Display:
+
+Escrow creation.
+
+Deposit funding.
+
+Confirmations.
+
+Settlement proposals.
+
+Approvals.
+
+Disputes.
+
+Administrator decisions.
+
+Payout credits.
+
+Withdrawals.
+
+Show transaction hashes and links to the Sepolia block explorer where available.
+
+PART 11: ROLE-BASED ACCESS CONTROL
+
+Maintain the existing role system.
+
+The system has three primary roles:
+
+TENANT
+LANDLORD / AGENT
+ADMINISTRATOR
+
+Enforce permissions on both the Django backend and Solidity contract.
+
+TENANT PERMISSIONS
+
+Allowed:
+
+View own escrow agreements.
+
+Fund approved escrow.
+
+Confirm move-in.
+
+Initiate settlement.
+
+Propose settlement.
+
+Approve settlement.
+
+Raise dispute.
+
+Submit evidence.
+
+View own transaction history.
+
+Withdraw own authorized payout.
+
+Not allowed:
+
+Create an escrow as landlord.
+
+Withdraw landlord allocations.
+
+Change agreement terms after funding.
+
+Resolve disputes.
+
+Access other tenants' private records.
+
+LANDLORD PERMISSIONS
+
+Allowed:
+
+Create escrow agreements for approved applications.
+
+View own escrow records.
+
+Confirm move-in.
+
+Initiate settlement.
+
+Propose deductions.
+
+Approve settlement.
+
+Raise disputes.
+
+Submit evidence.
+
+Withdraw own authorized payout.
+
+Not allowed:
+
+Withdraw the full deposit at move-in.
+
+Fund a tenant's deposit and claim tenant funding.
+
+Make unilateral deductions.
+
+Resolve disputes.
+
+Change funded agreement terms.
+
+Access unrelated landlords' escrow records.
+
+ADMINISTRATOR PERMISSIONS
+
+Allowed:
+
+View platform escrow records.
+
+Review disputed escrows.
+
+Review evidence.
+
+Resolve disputed escrows.
+
+Record arbitration decisions.
+
+Inspect audit trails.
+
+Not allowed:
+
+Withdraw funds personally.
+
+Change original rental agreement terms.
+
+Arbitrarily take tenant funds.
+
+Resolve non-disputed escrows through the dispute function.
+
+Bypass smart-contract payout rules.
+
+Frontend button visibility is not sufficient security.
+
+Every restricted operation must be validated on the backend and, where applicable, independently enforced in the smart contract.
+
+PART 12: DATABASE AND IPFS RESPONSIBILITIES
+
+Preserve the existing PostgreSQL and IPFS architecture.
+
+Keep detailed information off-chain.
+
+PostgreSQL should manage:
+
+Rental applications.
+
+Rental agreements.
+
+Tenant and landlord profiles.
+
+Escrow references.
+
+Settlement proposals.
+
+Dispute records.
+
+Evidence references.
+
+Transaction synchronization.
+
+Audit logs.
+
+IPFS should manage appropriate supporting files:
+
+Rental agreement documents.
+
+Property inspection photographs.
+
+Damage evidence.
+
+Other supporting documentation.
+
+Use access controls and avoid publishing private personal information to public IPFS storage.
+
+Use hashes or content identifiers to establish document integrity.
+
+Do not store complete property descriptions, large images or sensitive personal information directly in Solidity storage.
+
+PART 13: SECURITY REQUIREMENTS
+
+Security is a priority.
+
+Inspect the existing implementation for vulnerabilities.
+
+At minimum, address:
+
+Unauthorized tenant funding.
+
+Unauthorized landlord withdrawals.
+
+Administrator privilege abuse.
+
+Reentrancy.
+
+Double withdrawals.
+
+Double settlement.
+
+Incorrect deposit amounts.
+
+Invalid state transitions.
+
+Settlement proposal manipulation.
+
+Approval of outdated proposals.
+
+Disputes being bypassed.
+
+Unfunded escrow cancellation.
+
+Move-in confirmation failures.
+
+Early termination.
+
+Unauthorized API access.
+
+Cross-tenant data access.
+
+Private key exposure.
+
+Duplicate blockchain event processing.
+
+Incorrect blockchain transaction verification.
+
+Database and blockchain state inconsistencies.
+
+Use:
+
+OpenZeppelin security components where appropriate.
+
+Reentrancy protection.
+
+Checks-effects-interactions.
+
+Exact integer financial calculations.
+
+Proper access-control modifiers.
+
+Transaction validation.
+
+Input validation.
+
+Secure authentication.
+
+Role-based permissions.
+
+Audit logs.
+
+Safe database migrations.
+
+Idempotent event handling.
+
+Do not assume that a React frontend permission check is security.
+
+Do not trust client-submitted wallet addresses without verifying wallet ownership and the associated transaction.
+
+PART 14: TESTING REQUIREMENTS
+
+Do not consider the escrow complete without testing it.
+
+Use the existing testing framework and conventions.
+
+SMART CONTRACT TESTS
+
+Test at least:
+
+Landlord successfully creates an escrow.
+
+Invalid tenant address is rejected.
+
+Incorrect deposit amount is rejected.
+
+Approved tenant funds escrow successfully.
+
+Unauthorized wallet cannot fund.
+
+Landlord cannot withdraw before settlement.
+
+Move-in confirmation works.
+
+One confirmation alone does not activate tenancy.
+
+Both confirmations activate tenancy.
+
+Settlement cannot happen before an eligible stage.
+
+Only one party approving settlement does not release funds.
+
+Both parties approving the same proposal completes settlement.
+
+Changing the proposal resets previous approvals.
+
+Tenant can raise a dispute.
+
+Landlord can raise a dispute.
+
+Unauthorized account cannot resolve disputes.
+
+Administrator can resolve disputed escrow.
+
+Invalid allocation is rejected.
+
+Tenant receives the correct refund credit.
+
+Landlord receives the correct deduction credit.
+
+Users cannot withdraw another person's credit.
+
+Duplicate withdrawals are rejected.
+
+Cancelled escrow cannot be funded.
+
+Settled escrow cannot be settled again.
+
+Early termination follows the required approval rules.
+
+DJANGO TESTS
+
+Test:
+
+Tenant access restrictions.
+
+Landlord access restrictions.
+
+Administrator access restrictions.
+
+Escrow creation.
+
+Funding transaction verification.
+
+Blockchain event synchronization.
+
+Duplicate event prevention.
+
+Settlement proposal handling.
+
+Dispute creation.
+
+Administrator resolution.
+
+Transaction history.
+
+Database consistency.
+
+Invalid and unauthorized requests.
+
+FRONTEND TESTS
+
+Test:
+
+MetaMask connection.
+
+Incorrect wallet account.
+
+Wallet rejection.
+
+Pending transaction.
+
+Successful transaction.
+
+Failed transaction.
+
+Loading indicators.
+
+Status updates.
+
+Role-specific screens.
+
+Error messages.
+
+Dispute submission.
+
+Settlement approval.
+
+Withdrawal workflow.
+
+END-TO-END DEMONSTRATION
+
+Demonstrate a complete journey:
+
+Landlord creates a rental agreement.
+
+Landlord initiates escrow.
+
+Tenant connects MetaMask.
+
+Tenant funds escrow.
+
+Blockchain confirms funding.
+
+Django synchronizes the record.
+
+Tenant and landlord confirm move-in.
+
+Escrow becomes active.
+
+Tenancy ends.
+
+Landlord proposes a deduction.
+
+Tenant approves.
+
+Landlord approves.
+
+Contract credits both parties.
+
+Tenant withdraws refund.
+
+Landlord withdraws deduction.
+
+Then demonstrate a second journey where the parties disagree and an administrator resolves the dispute.
+
+The second journey is essential because dispute handling is one of the main purposes of the escrow system.
+
+PART 15: SEPOLIA DEPLOYMENT AND CONFIGURATION
+
+Preserve the existing Hardhat and Sepolia setup.
+
+Inspect the existing configuration before changing it.
+
+Use:
+
+Ethereum Sepolia testnet.
+
+MetaMask.
+
+Ethers.js.
+
+Existing deployed contract addresses where they are still compatible.
+
+Existing environment-variable configuration.
+
+Never expose private keys in source code.
+
+Use environment variables and an appropriate local environment file.
+
+Do not overwrite existing environment configuration.
+
+Update ABI files and contract addresses only after a successful deployment.
+
+If the smart contract needs to be redeployed:
+
+Explain why.
+
+Compile it.
+
+Run its unit tests.
+
+Deploy it to Sepolia.
+
+Verify the deployment transaction.
+
+Update the frontend ABI and address configuration.
+
+Update backend configuration.
+
+Test the complete integration.
+
+Do not claim that a contract is deployed unless a real deployment transaction has succeeded.
+
+PART 16: REQUIRED USER EXPERIENCE
+
+The finished system must be professional and easy to understand.
+
+Every escrow status should have a clear explanation.
+
+Avoid confusing blockchain terminology for ordinary tenants.
+
+For example:
+
+Instead of displaying only:
+
+ACTIVE_TENANCY
+
+Display:
+
+Active Tenancy — Your security deposit remains safely locked in the smart contract.
+
+Instead of:
+
+SETTLEMENT_PENDING
+
+Display:
+
+Settlement Pending — Waiting for both parties to approve the proposed deposit distribution.
+
+Instead of:
+
+DISPUTED
+
+Display:
+
+Disputed — The deposit remains locked while the administrator reviews the case.
+
+Provide:
+
+Loading states.
+
+Transaction pending states.
+
+Success notifications.
+
+Failure notifications.
+
+MetaMask connection feedback.
+
+Clear confirmation messages.
+
+Transaction hashes.
+
+Sepolia explorer links.
+
+Deposit balance displays.
+
+Settlement breakdowns.
+
+Audit history.
+
+Never tell the user that a transaction succeeded before blockchain confirmation.
+
+Make the interface responsive and consistent with the existing Smart Rental visual design.
+
+PART 17: IMPLEMENTATION AND DELIVERY RULES
+
+Work directly inside the existing project.
+
+Do not generate a disconnected demonstration application.
+
+Do not merely provide code snippets for me to copy when you have the ability to edit the actual files.
+
+Implement the required changes in the existing files.
+
+When finished, provide a technical completion report containing:
+
+What was already implemented.
+
+What was incomplete or incorrect.
+
+What you modified.
+
+What new files you created.
+
+What existing files you preserved.
+
+Database changes and migrations.
+
+Smart-contract changes.
+
+API changes.
+
+Frontend changes.
+
+Blockchain integration changes.
+
+Security improvements.
+
+Tests executed.
+
+Tests passed.
+
+Tests failed.
+
+Remaining issues.
+
+Deployment instructions.
+
+For every new or modified file, explain its responsibility.
+
+If a required operation cannot be completed because credentials, RPC access, wallet approval or an external service is unavailable, clearly identify that limitation.
+
+Do not fabricate test results, deployment addresses, transaction hashes or successful integrations.
+
+If you discover that an existing feature is already correctly implemented, preserve it and report that it was verified instead of rebuilding it.
+
+If the project is too large to modify in one pass, divide implementation into manageable phases, preserve working changes, and continue from the existing state rather than restarting.
+
+FINAL DEVELOPMENT OBJECTIVE
+
+The final result must be a fully integrated rental security deposit escrow module inside the EXISTING Smart Rental platform.
+
+The system must demonstrate:
+
+Secure rental agreement creation.
+
+Approved tenant funding.
+
+Blockchain-based deposit custody.
+
+Deposit protection throughout the tenancy.
+
+Mutual move-in confirmation.
+
+Move-out inspection.
+
+Mutual settlement approval.
+
+Full and partial deposit refunds.
+
+Agreed landlord deductions.
+
+Dispute escalation.
+
+Administrator arbitration.
+
+Secure payout accounting.
+
+Blockchain transaction verification.
+
+PostgreSQL synchronization.
+
+Role-based access control.
+
+Transparent audit history.
+
+Ethereum Sepolia testnet operation.
+
+The most important business rule is:
+
+THE TENANT'S SECURITY DEPOSIT MUST REMAIN LOCKED THROUGHOUT THE TENANCY. IT MUST NOT AUTOMATICALLY BECOME THE LANDLORD'S MONEY WHEN THE TENANT MOVES IN.
+
+The contract should only distribute funds after a mutually approved settlement or an authorized administrator's decision following a dispute.
+
+Build this functionality by improving the existing imple

@@ -1,0 +1,6 @@
+{
+  "name": "ImbaTrust - Blockchain Property Registry & Deposit Escrow",
+  "description": "Fraud-resistant property listing registry, smart-contract rental deposit escrow, and interactive geospatial amenity discovery.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
